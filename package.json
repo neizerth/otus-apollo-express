@@ -1,0 +1,27 @@
+{
+  "name": "otus-apollo-express",
+  "version": "1.0.0",
+  "description": "Apollo Server + Express + Vue + Apollo Client",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "build:server": "cd server && npm run build",
+    "build:client": "cd client && npm run build",
+    "build": "npm run build:server && npm run build:client",
+    "format": "cd server && npm run format && cd ../client && npm run format",
+    "format:check": "cd server && npm run format:check && cd ../client && npm run format:check",
+    "lint": "cd server && npm run lint && cd ../client && npm run lint",
+    "lint:check": "cd server && npm run lint:check && cd ../client && npm run lint:check",
+    "check": "cd server && npm run check && cd ../client && npm run check",
+    "check:ci": "cd server && npm run check:ci && cd ../client && npm run check:ci"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
