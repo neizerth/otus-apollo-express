@@ -4,6 +4,7 @@
       <h1>Apollo Client + Vue</h1>
     </header>
     <main>
+      <CacheDemo />
       <ProductsList />
       <QueryExamples />
       <ProductQuery />
@@ -15,6 +16,7 @@
 import ProductQuery from './components/ProductQuery.vue';
 import QueryExamples from './components/QueryExamples.vue';
 import ProductsList from './components/ProductsList.vue';
+import CacheDemo from './components/CacheDemo.vue';
 </script>
 
 <style>

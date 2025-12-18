@@ -31,7 +31,7 @@
             >
               <div v-if="variant.image" class="variant-image">
                 <img 
-                  :src="variant.image.url || 'https://via.placeholder.com/200'" 
+                  :src="variant.image.url || getPlaceholderImage()" 
                   :alt="variant.image.alt || variant.title"
                   @error="handleImageError"
                 />
@@ -124,9 +124,15 @@ const calculateDiscount = (price: number, discountPrice: number): number => {
   return Math.round(((price - discountPrice) / price) * 100);
 };
 
+const getPlaceholderImage = (): string => {
+  return `data:image/svg+xml;base64,${btoa(
+    '<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#ccc"/><text x="50%" y="50%" font-family="Arial" font-size="14" fill="#666" text-anchor="middle" dominant-baseline="middle">No Image</text></svg>'
+  )}`;
+};
+
 const handleImageError = (event: Event) => {
   const img = event.target as HTMLImageElement;
-  img.src = 'https://via.placeholder.com/200?text=No+Image';
+  img.src = getPlaceholderImage();
 };
 
 onMounted(() => {

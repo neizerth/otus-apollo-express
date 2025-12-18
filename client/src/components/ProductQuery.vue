@@ -29,8 +29,9 @@
           <div v-for="variant in product.variants" :key="variant.id" class="variant-card">
             <div v-if="variant.image" class="variant-image">
               <img 
-                :src="variant.image.url || 'https://via.placeholder.com/200'" 
+                :src="variant.image.url || getPlaceholderImage()" 
                 :alt="variant.image.alt || variant.title"
+                @error="handleImageError"
               />
             </div>
             <div class="variant-info">
@@ -87,6 +88,17 @@ const productId = ref('');
 const product = ref<any>(null);
 const loading = ref(false);
 const error = ref<Error | null>(null);
+
+const getPlaceholderImage = (): string => {
+  return `data:image/svg+xml;base64,${btoa(
+    '<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#ccc"/><text x="50%" y="50%" font-family="Arial" font-size="14" fill="#666" text-anchor="middle" dominant-baseline="middle">No Image</text></svg>'
+  )}`;
+};
+
+const handleImageError = (event: Event) => {
+  const img = event.target as HTMLImageElement;
+  img.src = getPlaceholderImage();
+};
 
 const fetchProduct = async () => {
   if (!productId.value || !apolloClient) return;

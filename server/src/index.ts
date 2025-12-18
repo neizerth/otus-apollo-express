@@ -1,6 +1,10 @@
 import express, { Request, Response } from 'express';
 import { ApolloServer } from 'apollo-server-express';
 import cors from 'cors';
+// Импортируем модели ПЕРЕД подключением к БД для их регистрации в Mongoose
+import './models/ImageModel';
+import './models/ProductVariant';
+import './models/Product';
 import { connectDatabase } from './config/database';
 import { typeDefs } from './schema/schema';
 import { resolvers } from './resolvers/resolvers';

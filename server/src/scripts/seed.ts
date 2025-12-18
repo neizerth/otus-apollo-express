@@ -13,29 +13,38 @@ async function seed() {
     await ProductVariant.deleteMany({});
     await ImageModel.deleteMany({});
 
-    // Создание изображений
+    // Создание изображений с data URI (SVG placeholder)
+    const createPlaceholderImage = (text: string, color: string = '42b983') => {
+      return `data:image/svg+xml;base64,${Buffer.from(
+        `<svg width="300" height="300" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="300" fill="#${color}"/>
+          <text x="50%" y="50%" font-family="Arial, sans-serif" font-size="20" fill="white" text-anchor="middle" dominant-baseline="middle">${text}</text>
+        </svg>`
+      ).toString('base64')}`;
+    };
+
     const image1 = await ImageModel.create({
-      url: 'https://via.placeholder.com/300x300?text=Small+T-Shirt',
+      url: createPlaceholderImage('Small T-Shirt', '42b983'),
       alt: 'Small T-Shirt',
     });
 
     const image2 = await ImageModel.create({
-      url: 'https://via.placeholder.com/300x300?text=Medium+T-Shirt',
+      url: createPlaceholderImage('Medium T-Shirt', '2196f3'),
       alt: 'Medium T-Shirt',
     });
 
     const image3 = await ImageModel.create({
-      url: 'https://via.placeholder.com/300x300?text=Large+T-Shirt',
+      url: createPlaceholderImage('Large T-Shirt', 'ff9800'),
       alt: 'Large T-Shirt',
     });
 
     const image4 = await ImageModel.create({
-      url: 'https://via.placeholder.com/300x300?text=Red+Item',
+      url: createPlaceholderImage('Red Item', 'e74c3c'),
       alt: 'Red Colored Item',
     });
 
     const image5 = await ImageModel.create({
-      url: 'https://via.placeholder.com/300x300?text=Blue+Item',
+      url: createPlaceholderImage('Blue Item', '3498db'),
       alt: 'Blue Colored Item',
     });
 
